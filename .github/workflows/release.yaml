@@ -32,10 +32,12 @@ jobs:
         run: |
           mkdir -p dist
           export VERSION=${VERSION#v}
-          nfpm package --packager rpm --target ./dist/
-          nfpm package --packager archlinux --target ./dist/
-          nfpm package --packager apk --target ./dist/
+          NFPM="$(go env GOPATH)/bin/nfpm"
+          $NFPM package --packager rpm --target ./dist/
+          $NFPM package --packager archlinux --target ./dist/
+          $NFPM package --packager apk --target ./dist/
           cp ctree ./dist/ctree-linux-amd64
+
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
