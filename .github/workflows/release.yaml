@@ -22,7 +22,10 @@ jobs:
           strip ctree
 
       - name: Install nFPM
-        run: go install github.com
+        run: |
+          HOST="github.com"
+          go install "${HOST}/goreleaser/nfpm/v2/cmd/nfpm@latest"
+
 
       - name: Build packages (.deb, .rpm, .pkg.tar.zst, .apk)
         env:
