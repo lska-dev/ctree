@@ -1,0 +1,12 @@
+name: "ctree"
+arch: "amd64"
+platform: "linux"
+version: "${VERSION}"
+maintainer: "lska-dev"
+description: "Minimalistic animated ANSI Christmas tree for Linux TTY and terminals"
+license: "MIT"
+contents:
+  - src: ./ctree
+    dst: /usr/bin/ctree
+  - src: ./README.md
+    dst: /usr/share/doc/ctree/README.md
