@@ -1,0 +1,7 @@
+*.bin
+etree
+dist/
+*.pkg.tar.zst
+*.deb
+*.rpm
+*.apk
