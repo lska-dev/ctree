@@ -22,9 +22,7 @@ jobs:
           strip ctree
 
       - name: Install nFPM
-        run: |
-          NFPM_VER=$(curl -s https://github.com | grep '"tag_name":' | sed -E 's/.*"v([^"]+)".*/\1/')
-          curl -sSL "https://github.com{NFPM_VER}/nfpm_${NFPM_VER}_Linux_x86_64.tar.gz" | sudo tar -xz -C /usr/local/bin nfpm
+        run: go install https://github.com
 
       - name: Build packages (.deb, .rpm, .pkg.tar.zst, .apk)
         env:
