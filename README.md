@@ -1,4 +1,5 @@
 # ctree
+<img width="1920" height="1080" alt="preview" src="https://github.com/user-attachments/assets/ca1cb40f-2c4d-414c-8c7c-e97faa49107f" />
 Минималистичная анимированная новогодняя ёлочка с мерцающей гирляндой и автоцентровкой для Linux TTY и Wayland-терминалов.
 
 # Особенности
