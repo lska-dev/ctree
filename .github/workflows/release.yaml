@@ -26,14 +26,12 @@ jobs:
           HOST="github.com"
           go install "${HOST}/goreleaser/nfpm/v2/cmd/nfpm@latest"
 
-
-      - name: Build packages (.deb, .rpm, .pkg.tar.zst, .apk)
+      - name: Build packages (.rpm, .pkg.tar.zst, .apk)
         env:
           VERSION: ${{ github.ref_name }}
         run: |
           mkdir -p dist
           export VERSION=${VERSION#v}
-          nfpm package --packager deb --target ./dist/
           nfpm package --packager rpm --target ./dist/
           nfpm package --packager archlinux --target ./dist/
           nfpm package --packager apk --target ./dist/
@@ -52,10 +50,6 @@ jobs:
             * **Arch Linux / EndeavourOS:**
               ```bash
               sudo pacman -U ctree-*.pkg.tar.zst
-              ```
-            * **Debian / Ubuntu / Mint:**
-              ```bash
-              sudo apt install ./ctree_*_amd64.deb
               ```
             * **Fedora / RHEL / openSUSE:**
               ```bash
